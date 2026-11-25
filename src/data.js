@@ -775,6 +775,7 @@ export const experiences = [
       "의료기술혁신팀에서 인공 무릎 관절 치환 수술을 지원하는 Sagarvision 소프트웨어를 개발하고 있습니다. Unity/C# 기반 Android/Windows 애플리케이션 개발을 중심으로, Socket 통신을 활용한 실시간 데이터 처리, 트래킹 및 시각화(2D/3D) 기능을 담당하고 있습니다.",
     apps: [
       ["Sagarvision", "#featuredproject"],
+      ["SagarVision Manager", "#/projects/sagarvision-manager"],
       ["QR Based Pose Tracking", "#/projects/qr-based-pose-tracking-system"],
     ],
   },
@@ -867,6 +868,180 @@ const jetsonVisionProject = {
   koOutcomes: ["스테레오 영상에서 마커를 식별하고 3D 위치·자세를 계산한 뒤 외부 클라이언트에 전달하는 처리 흐름을 구축했습니다. 이 과정에서 Computer Vision, 카메라 보정 파라미터 활용, 좌표계 변환 및 실시간 데이터 연동에 대한 실무 경험을 쌓았습니다."],
 };
 
-export const projects = [legacyProjects[0], jetsonVisionProject, legacyProjects[2]];
+const sagarvisionManagerProject = {
+  title: "SagarVision Manager",
+  koTitle: "SagarVision Manager",
+  slug: "sagarvision-manager",
+  location: "Skyve Medical Technology Innovation Team / 2026.10 - Present",
+  koLocation: "스카이브 의료기술혁신팀 / 2026.10 ~ 진행 중",
+  showLocationInOverview: false,
+  caseStudiesTitle: "Technical Implementation Cases",
+  koCaseStudiesTitle: "기술 구현 사례",
+  caseStudiesCopy: "Work that makes developing and verifying the surgical navigation system repeatable.",
+  koCaseStudiesCopy: "수술 내비게이션 시스템의 개발과 검증을 반복 가능하게 만든 작업을 정리했습니다.",
+  outcomesTitle: "Achievements and Results",
+  koOutcomesTitle: "성과 및 결과",
+  description:
+    "A WPF desktop tool that brings Sagarvision device management, app launching, AR mirroring, and simulator- and LLM-based test automation into one place. I also built the scenario runner and MCP server that run the tests.",
+  koDescription:
+    "Sagarvision 개발에 필요한 기기 관리, 앱 실행, AR 미러링, 시뮬레이터·LLM 기반 테스트 자동화를 한곳에 모은 WPF 데스크톱 도구입니다. 테스트를 실행하는 시나리오 러너와 MCP 서버도 직접 개발했습니다.",
+  detailDescription: [
+    "Developing Sagarvision meant connecting AR glasses, installing APKs, starting the server and client, mirroring screens, and repeating tests every day. I combined the separate command-line tools and scripts used for each of these into one desktop tool, so developers can prepare devices, launch apps, and run tests from the same screen.",
+    "Testing is automated in two ways, and I built both engines myself: a Python runner that repeats fixed surgical flows from scenario YAML, and an MCP server that lets Claude Code run varied scenarios written in plain sentences.",
+  ],
+  koDetailDescription: [
+    "Sagarvision을 개발하려면 AR 글래스 연결, APK 설치, 서버·클라이언트 실행, 화면 미러링, 반복 테스트가 매일 필요했습니다. 각각 따로 쓰던 명령줄 도구와 스크립트를 하나의 데스크톱 도구로 묶어, 같은 화면에서 기기를 준비하고 앱을 실행하고 테스트를 돌릴 수 있게 만들었습니다.",
+    "테스트는 두 가지 방식으로 자동화했고, 실행 엔진도 직접 만들었습니다. 시나리오 YAML로 정해진 수술 흐름을 반복 확인하는 Python 러너와, Claude Code가 문장으로 쓴 다양한 조작 시나리오를 실행할 수 있게 하는 MCP 서버입니다.",
+  ],
+  icon: "bi-window-stack",
+  image: "images_videos/sagarvision-manager/home.png",
+  imageAlt: "SagarVision Manager thumbnail",
+  koImageAlt: "SagarVision Manager 썸네일",
+  tags: ["WPF", ".NET 8", "C#", "Python", "MVVM", "ADB", "Testing Automation", "Claude Code", "MCP"],
+  statuses: [
+    {
+      type: "In Progress",
+      text: "Internal tool in use",
+      koText: "사내 도구로 운영 중",
+    },
+  ],
+  detailMeta: [
+    { label: "Timeline", koLabel: "기간", value: "2026.10 - Present", koValue: "2026.10 ~ 진행 중" },
+    {
+      label: "Responsibilities",
+      koLabel: "담당 업무",
+      value: "Design and development of the WPF tool, Python scenario runner, and MCP server",
+      koValue: "WPF 도구, Python 시나리오 러너, MCP 서버 설계 및 개발",
+    },
+    {
+      label: "Team Composition",
+      koLabel: "구성 인원",
+      listItems: [{ label: "1 developer (me)", koLabel: "개발자 1명(본인)" }],
+    },
+    {
+      label: "Connected Systems",
+      koLabel: "연동 대상",
+      items: [
+        { label: "AR Glasses (ADB)" },
+        { label: "C++ Server" },
+        { label: "AR Simulator" },
+        { label: "Claude Code CLI" },
+      ],
+    },
+  ],
+  architecture: [
+    "Separated the app into View, ViewModel, Service, and Interface layers with CommunityToolkit.Mvvm, and registered every service behind an interface in Generic Host dependency injection.",
+    "Wrapped external processes such as ADB, scrcpy, the Python scenario runner, and the Claude Code CLI in asynchronous services so they never block the UI thread.",
+    "Shared the version collection and anomaly detection modules between the Python runner and the MCP server, so scenario tests and LLM tests are judged by the same standard.",
+  ],
+  koArchitecture: [
+    "CommunityToolkit.Mvvm으로 View · ViewModel · Service · Interface 계층을 나누고, 모든 서비스를 인터페이스로 Generic Host DI에 등록했습니다.",
+    "ADB, scrcpy, Python 시나리오 러너, Claude Code CLI 같은 외부 프로세스를 비동기 서비스로 감싸 UI 스레드가 막히지 않게 했습니다.",
+    "Python 러너와 MCP 서버가 버전 수집과 이상 징후 판정 모듈을 공유해, 시나리오 테스트와 LLM 테스트를 같은 기준으로 판정하게 했습니다.",
+  ],
+  focus: [],
+  koFocus: [],
+  process: [],
+  koProcess: [],
+  outcomes: [
+    "Brought device connection, app installation, mirroring, and test runs, previously spread across separate tools, into one desktop tool.",
+    "Recalculated 152 past runs with the new verdict criteria and found that 29 runs recorded as stopped had actually passed, exposing a runner exit problem.",
+    "Fixed slow-response false positives: across 244 past run records, slow responses dropped from 393 to 0 while the 6 real no-response cases remained.",
+  ],
+  koOutcomes: [
+    "따로 쓰던 기기 연결, 앱 설치, 미러링, 테스트 실행을 하나의 데스크톱 도구로 통합했습니다.",
+    "새 판정 기준으로 기존 실행 152건을 다시 계산해, '중지'로 기록된 29건이 실제로는 통과였음을 찾고 러너의 종료 문제를 밝혀냈습니다.",
+    "느린 반영 오탐을 고쳐, 지난 실행 기록 244개 기준 느린 반영 판정이 393건에서 0건으로 줄었고 실제 문제였던 무반응 6건은 그대로 남았습니다.",
+  ],
+  reflection: false,
+  detailContents: [
+    {
+      slug: "scenario-test-automation",
+      title: "Simulator Scenario Test Automation",
+      koTitle: "시뮬레이터 시나리오 테스트 자동화",
+      summary: "Runs scenario sets repeatedly on the AR simulator and C++ server.",
+      koSummary: "AR 시뮬레이터와 C++ 서버로 시나리오를 반복 실행",
+      markdownPath: "./content/project-details/sagarvision-manager/scenario-test-automation.en.md",
+      koMarkdownPath: "./content/project-details/sagarvision-manager/scenario-test-automation.ko.md",
+      inline: true,
+      inlineOrder: 1,
+      highlights: [
+        "Ran selected scenarios in order and repeated the set, cleaning up the simulator and server after each run.",
+        "Checked the run environment (Python, packages, ports, CLI authentication) before each run.",
+        "Showed the current step and live OK · WARN · TIMEOUT · FAIL counts during a run.",
+      ],
+      koHighlights: [
+        "선택한 시나리오를 순서대로 반복 실행하고, 실행마다 시뮬레이터와 서버를 정리했습니다.",
+        "실행 전에 Python, 패키지, 포트, CLI 인증 같은 실행 환경을 점검했습니다.",
+        "실행 중 현재 단계와 단계별 OK · WARN · TIMEOUT · FAIL 개수를 실시간으로 보여 줬습니다.",
+      ],
+    },
+    {
+      slug: "llm-natural-language-test",
+      title: "LLM Natural-Language Test",
+      koTitle: "LLM 자연어 테스트",
+      summary: "Claude Code runs scenarios written in sentences through MCP tools, with verdicts rechecked against the call record.",
+      koSummary: "문장으로 쓴 시나리오를 Claude Code가 MCP 도구로 실행하고, 호출 기록으로 판정을 다시 검증",
+      markdownPath: "./content/project-details/sagarvision-manager/llm-natural-language-test.en.md",
+      koMarkdownPath: "./content/project-details/sagarvision-manager/llm-natural-language-test.ko.md",
+      inline: true,
+      inlineOrder: 2,
+      highlights: [
+        "Ran the Claude Code CLI headlessly with the MCP configuration and run rules attached.",
+        "Had Claude generate varied test scenarios from the MCP server's tool descriptions.",
+        "Recalculated the final verdict from the tool-call record instead of trusting Claude's own verdict.",
+      ],
+      koHighlights: [
+        "Claude Code CLI를 헤드리스로 실행하고 MCP 설정과 실행 규칙을 자동으로 붙였습니다.",
+        "MCP 서버의 도구 설명을 바탕으로 Claude가 다양한 테스트 시나리오를 생성하게 했습니다.",
+        "Claude의 자체 판정 대신 도구 호출 기록을 기준으로 최종 판정을 다시 계산했습니다.",
+      ],
+    },
+    {
+      slug: "runner-mcp-verdict",
+      title: "Test Runner, MCP Server, and Verdict Design",
+      koTitle: "테스트 러너·MCP 서버와 판정 설계",
+      summary: "A Python scenario runner and an MCP server that share verdict rules, validated against past run records.",
+      koSummary: "판정 기준을 공유하는 Python 시나리오 러너와 MCP 서버를 만들고, 지난 실행 기록으로 판정을 검증",
+      markdownPath: "./content/project-details/sagarvision-manager/runner-mcp-verdict.en.md",
+      koMarkdownPath: "./content/project-details/sagarvision-manager/runner-mcp-verdict.ko.md",
+      inline: true,
+      inlineOrder: 3,
+      highlights: [
+        "Defined flow-test verdicts around five questions: versions, how far, where and why it stopped, smoothness, and cleanup.",
+        "Recalculated 152 past runs and found 29 'stopped' runs that had actually passed.",
+        "Cut slow-response false positives from 393 to 0 across 244 past run records.",
+      ],
+      koHighlights: [
+        "버전, 도달 구간, 멈춘 지점과 이유, 매끄러움, 정리 여부의 다섯 가지 질문으로 흐름 시험 판정 기준을 정했습니다.",
+        "기존 실행 152건을 다시 계산해 '중지'로 기록된 29건이 실제 통과였음을 찾았습니다.",
+        "지난 실행 기록 244개 기준 느린 반영 오탐을 393건에서 0건으로 줄였습니다.",
+      ],
+    },
+    {
+      slug: "device-app-management",
+      title: "Device, App, and Mirroring Management",
+      koTitle: "기기·앱 관리와 AR 미러링",
+      summary: "ADB device connection, APK version matching, app launching, and scrcpy mirroring in one WPF tool.",
+      koSummary: "ADB 기기 연결, APK 버전 비교, 앱 실행, scrcpy 미러링을 하나의 WPF 도구로 통합",
+      markdownPath: "./content/project-details/sagarvision-manager/device-app-management.en.md",
+      koMarkdownPath: "./content/project-details/sagarvision-manager/device-app-management.ko.md",
+      inline: true,
+      inlineOrder: 4,
+      highlights: [
+        "Compared the APK folder with installed versions to flag apps that can be updated.",
+        "Recorded through a second scrcpy client so the embedded mirror keeps running.",
+        "Delivered logcat to the UI in 100 ms batches to keep the interface responsive.",
+      ],
+      koHighlights: [
+        "APK 폴더와 설치된 앱 버전을 비교해 업데이트할 수 있는 앱을 표시했습니다.",
+        "두 번째 scrcpy 클라이언트로 녹화해 미러링 화면이 끊기지 않게 했습니다.",
+        "logcat을 100ms 단위로 묶어 전달해 로그가 많아도 UI가 멈추지 않게 했습니다.",
+      ],
+    },
+  ],
+};
+
+export const projects = [legacyProjects[0], sagarvisionManagerProject, jetsonVisionProject, legacyProjects[2]];
 
 export const engineeringProjects = [visionLingoProject];
