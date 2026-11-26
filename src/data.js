@@ -945,13 +945,9 @@ const sagarvisionManagerProject = {
   koProcess: [],
   outcomes: [
     "Brought device connection, app installation, mirroring, and test runs, previously spread across separate tools, into one desktop tool.",
-    "Recalculated 152 past runs with the new verdict criteria and found that 29 runs recorded as stopped had actually passed, exposing a runner exit problem.",
-    "Fixed slow-response false positives: across 244 past run records, slow responses dropped from 393 to 0 while the 6 real no-response cases remained.",
   ],
   koOutcomes: [
     "따로 쓰던 기기 연결, 앱 설치, 미러링, 테스트 실행을 하나의 데스크톱 도구로 통합했습니다.",
-    "새 판정 기준으로 기존 실행 152건을 다시 계산해, '중지'로 기록된 29건이 실제로는 통과였음을 찾고 러너의 종료 문제를 밝혀냈습니다.",
-    "느린 반영 오탐을 고쳐, 지난 실행 기록 244개 기준 느린 반영 판정이 393건에서 0건으로 줄었고 실제 문제였던 무반응 6건은 그대로 남았습니다.",
   ],
   reflection: false,
   detailContents: [
