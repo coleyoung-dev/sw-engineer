@@ -6,7 +6,6 @@
 
 - 수술 데이터 파일과 시나리오(YAML)를 골라 목록에 추가하고, 같은 시나리오를 다른 데이터로 여러 번 추가할 수 있게 했습니다.
 - 체크한 시나리오를 순서대로 실행하고 반복 횟수만큼 되풀이하며, 실행마다 시뮬레이터와 서버를 정리하도록 했습니다.
-- 실행 전에는 Validation 창에서 Python 버전, 필수 패키지, 사용할 포트, Claude CLI 인증 상태 같은 실행 환경을 미리 점검하게 했습니다.
 
 ![시나리오 실행 진행 화면](images_videos/sagarvision-manager/scenario-run.png)
 
@@ -14,7 +13,7 @@
 
 ## 결과 기록
 
-실행이 끝나면 결과를 시트에 한 행씩 기록하고, 실패와 이상 항목은 별도 탭에 한 건씩 남겨 Test ID로 연결했습니다. 판정 기준은 "자동화 기반·시나리오 러너와 판정 설계" 사례에 정리했습니다.
+실행이 끝나면 결과를 시트에 한 행씩 기록하고, 실패와 이상 항목은 별도 탭에 한 건씩 남겨 Test ID로 연결했습니다. 판정 기준은 [자동화 기반·시나리오 러너와 판정 설계](#/projects/sagarvision-manager/details/runner-mcp-verdict) 사례에 정리했습니다.
 
 | Test ID | Mode | Side | Duration | Result | Failure Point | Anomalies |
 |---|---|---|---|---|---|---|

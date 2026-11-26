@@ -263,11 +263,22 @@ function parseMarkdownBlocks(markdown) {
 }
 
 function renderInlineText(text) {
-  const parts = text.split(/(`[^`]+`)/g);
+  const parts = text.split(/(`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g);
 
   return parts.map((part, index) => {
     if (part.startsWith("`") && part.endsWith("`")) {
       return <code key={`${part}-${index}`}>{part.slice(1, -1)}</code>;
+    }
+
+    const linkMatch = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+    if (linkMatch) {
+      const [, label, href] = linkMatch;
+      const isExternal = /^https?:\/\//.test(href);
+      return (
+        <a key={`${href}-${index}`} href={href} {...(isExternal ? { target: "_blank", rel: "noreferrer" } : {})}>
+          {label}
+        </a>
+      );
     }
 
     return part;

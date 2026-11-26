@@ -6,7 +6,6 @@ Checking every surgical stage by hand takes several minutes per run, and the sam
 
 - Added scenarios (YAML) to a run list together with a surgical data file, so the same scenario can be queued several times with different data.
 - Ran the checked scenarios in order, repeated the set as many times as requested, and cleaned up the simulator and server after each run.
-- Before a run, a Validation window checks the run environment, including the Python version, required packages, ports in use, and Claude CLI authentication.
 
 ![Scenario run progress](images_videos/sagarvision-manager/scenario-run.png)
 
@@ -14,7 +13,7 @@ While a run is in progress, the screen shows the current step, progress against 
 
 ## Result Recording
 
-When a run ends, its result is written to the sheet as one row, and each failure or anomaly is recorded as its own row on a separate tab linked by Test ID. The verdict criteria are described in the "Automation Layer, Scenario Runner, and Verdict Design" case study.
+When a run ends, its result is written to the sheet as one row, and each failure or anomaly is recorded as its own row on a separate tab linked by Test ID. The verdict criteria are described in the [Automation Layer, Scenario Runner, and Verdict Design](#/projects/sagarvision-manager/details/runner-mcp-verdict) case study.
 
 | Test ID | Mode | Side | Duration | Result | Failure Point | Anomalies |
 |---|---|---|---|---|---|---|
