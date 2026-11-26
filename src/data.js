@@ -148,7 +148,7 @@ const legacyProjects = [
     image: "images_videos/sagarvision.png",
     imageAlt: "Sagarvision thumbnail",
     koImageAlt: "Sagarvision 썸네일",
-    tags: ["Unity", "C#", "Socket Network", "Android", "Windows", "MVP", "Reactive Programming", "CI/CD", "Testing Automation", "Agentic Workflow Engineering"],
+    tags: ["Unity", "C#", "Socket Network", "Android", "Windows", "MVP", "Reactive Programming", "CI/CD", "Agentic Workflow Engineering"],
     statuses: [
       {
         type: "Approved",
