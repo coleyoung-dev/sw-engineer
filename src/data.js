@@ -902,7 +902,7 @@ const sagarvisionManagerProject = {
     {
       type: "In Progress",
       text: "Internal tool in use",
-      koText: "사내 도구로 운영 중",
+      koText: "사내 도구로 활용 중",
     },
   ],
   detailMeta: [
