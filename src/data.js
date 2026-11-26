@@ -998,27 +998,6 @@ const sagarvisionManagerProject = {
       ],
     },
     {
-      slug: "runner-mcp-verdict",
-      title: "Automation Layer, Scenario Runner, and Verdict Design",
-      koTitle: "자동화 기반·시나리오 러너와 판정 설계",
-      summary: "An automation layer for the simulator and C++ server, a YAML scenario runner, and verdict rules checked against past runs.",
-      koSummary: "시뮬레이터와 C++ 서버를 움직이는 자동화 기반과 YAML 시나리오 러너를 만들고, 지난 실행 기록으로 판정을 검증",
-      markdownPath: "./content/project-details/sagarvision-manager/runner-mcp-verdict.en.md",
-      koMarkdownPath: "./content/project-details/sagarvision-manager/runner-mcp-verdict.ko.md",
-      inline: true,
-      inlineOrder: 3,
-      highlights: [
-        "Built a simulator control server and a Python client for the C++ server as the shared automation layer.",
-        "Recalculated 152 past runs and found 29 'stopped' runs that had actually passed.",
-        "Cut slow-response false positives from 393 to 0 across 244 past run records.",
-      ],
-      koHighlights: [
-        "시뮬레이터 제어 서버와 C++ 서버용 Python 통신 클라이언트로 러너와 MCP 서버가 함께 쓰는 자동화 기반을 만들었습니다.",
-        "기존 실행 152건을 다시 계산해 '중지'로 기록된 29건이 실제 통과였음을 찾았습니다.",
-        "지난 실행 기록 244개 기준 느린 반영 오탐을 393건에서 0건으로 줄였습니다.",
-      ],
-    },
-    {
       slug: "device-app-management",
       title: "Device, App, and Mirroring Management",
       koTitle: "기기·앱 관리와 AR 미러링",
@@ -1027,7 +1006,7 @@ const sagarvisionManagerProject = {
       markdownPath: "./content/project-details/sagarvision-manager/device-app-management.en.md",
       koMarkdownPath: "./content/project-details/sagarvision-manager/device-app-management.ko.md",
       inline: true,
-      inlineOrder: 4,
+      inlineOrder: 3,
       highlights: [
         "Compared the APK folder with installed versions to flag apps that can be updated.",
         "Recorded through a second scrcpy client so the embedded mirror keeps running.",

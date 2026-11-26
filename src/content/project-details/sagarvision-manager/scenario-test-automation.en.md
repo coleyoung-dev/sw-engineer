@@ -13,7 +13,9 @@ While a run is in progress, the screen shows the current step, progress against 
 
 ## Result Recording
 
-When a run ends, its result is written to the sheet as one row, and each failure or anomaly is recorded as its own row on a separate tab linked by Test ID. The verdict criteria are described in the [Automation Layer, Scenario Runner, and Verdict Design](#/projects/sagarvision-manager/details/runner-mcp-verdict) case study.
+When a run ends, its result is written to the sheet as one row, and each failure or anomaly is recorded as its own row on a separate tab linked by Test ID.
+
+The verdict separates environment issues from app failures and flags changes slower than 2 seconds. Re-judging past runs found 29 "stopped" runs that had passed, and a timing fix cut slow-response false positives from 393 to 0.
 
 | Test ID | Mode | Side | Duration | Result | Failure Point | Anomalies |
 |---|---|---|---|---|---|---|
