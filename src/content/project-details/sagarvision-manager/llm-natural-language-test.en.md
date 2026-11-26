@@ -1,10 +1,18 @@
-Scenario YAML is good for repeating fixed flows, but writing new varied sequences that mix undo, reset, and back navigation by hand every time is hard. So I built an MCP server that exposes the automation functions as tools, and an LLM natural-language test in which Claude Code splits a scenario written in plain sentences into calls to those tools and runs them.
+Scenario YAML is good for repeating fixed flows, but writing new varied sequences that mix undo, reset, and back navigation by hand every time is hard. So I turned the functions that operate the simulator and the C++ AR server into MCP tools, and built an LLM natural-language test in which Claude Code splits a scenario written in plain sentences into calls to those tools and runs them.
+
+## MCP Server
+
+- Built 42 tools covering every surgical stage: starting and cleaning up the environment, moving between tabs, acquiring landmarks, Fine and Validation points, undo and reset, planning adjustments, gap and FA, cut validation, hiding markers, and screen capture.
+- A single server process keeps the simulator and AR server connections, registration coordinates, and planning defaults, so state carries over between calls.
+- Every tool returns its result along with the key server state right after the call and a call number, so Claude can decide its next action and report per call when the run ends.
+- Acquisition timing, pressing the pedal and confirming the count for each point, is handled inside the tools, and domain terms such as tab names and direction definitions are passed through the MCP server's instructions.
+- Found that the server froze on Windows when another thread or a child process touched the MCP stdin pipe, and prevented it by duplicating a handle for MCP at startup and emptying the process's standard input.
 
 ## Run Setup
 
 ![LLM natural-language test screen](images_videos/sagarvision-manager/llm-test.png)
 
-The WPF tool runs the Claude Code CLI headlessly (`claude -p`) and automatically attaches the MCP configuration and run rules (start, stop on failure, cleanup, result verdict).
+The WPF app runs the Claude Code CLI headlessly (`claude -p`) and automatically attaches the MCP configuration and run rules (start, stop on failure, cleanup, result verdict).
 
 ## Automatic Scenario Generation
 
@@ -18,10 +26,12 @@ Claude reads the MCP server's tool list and descriptions, then writes as many ra
 
 During a run, the screen lists Claude's tool calls one by one with each call's result and duration.
 
-Instead of trusting Claude's own PASS or FAIL alone, the tool recalculates the final verdict by checking it against the actual tool-call record.
+To avoid trusting Claude's own PASS or FAIL alone, the verdict is checked in two stages.
 
-- Excluding intentionally induced failures and tool-calling mistakes, a run passes when there are no unexpected failures and fails when there are. When Claude's verdict and the call record disagree, the run is marked "needs review" for a person to check.
-- Runs that failed only during environment setup are classified separately as "environment issue" so they do not mix with app failures.
+- When a run ends, Claude maps scenario sentences to call numbers and reports intentionally induced failures, unexpected failures, and its own tool-calling mistakes separately. The MCP server checks this report against the actual call record and returns it with corrections if a failed call is missing or a successful call is listed as failed.
+- The WPF app then recalculates the final verdict from the report and the call record. A run passes with no unexpected failures and fails with any; when Claude's verdict and the record disagree, it is marked "needs review" for a person to check. Runs that failed only during environment setup are classified separately as "environment issue".
+
+In one run, Claude misspelled a state field name and the query failed, so the test was recorded as a failure even though the previous 52 calls had all succeeded. I changed the state query to suggest similar names instead of failing on unknown ones, and had tool-calling mistakes reported separately so they no longer mix with app failures.
 
 ## Result Recording
 
@@ -30,8 +40,6 @@ Instead of trusting Claude's own PASS or FAIL alone, the tool recalculates the f
 | llm_20261125_153908 | Imageless | 5:27 | Pass | Setup ✓ → Landmark ✓ → Planning ✓ → Gap ✓ → Resection ✓ | PASS | 65/65 |
 | llm_20261125_152458 | Imageless | 4:56 | Fail | Setup ✓ → Landmark ✓ → Planning ✗ | FAIL | 54/55 |
 | llm_20261125_180550 | Image | 2:29 | Needs review | Setup ✓ → Landmark ✓ | FAIL | 15/15 |
-
-Each test is recorded as one sheet row, and the scenario, response, and every tool call are saved in full to a JSON file per run so they can be reviewed later.
 
 On November 25, 2026, the test ran 38 times. The six early failures came from the test instructions and tool calls, not the app; after fixing them, the next 30 runs had no failures (26 passes, 4 marked for review).
 

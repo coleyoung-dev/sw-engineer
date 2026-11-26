@@ -14,7 +14,7 @@ While a run is in progress, the screen shows the current step, progress against 
 
 ## Result Recording
 
-When a run ends, its result is written to the sheet as one row, and each failure or anomaly is recorded as its own row on a separate tab linked by Test ID. The verdict criteria are described in the "Test Runner, MCP Server, and Verdict Design" case study.
+When a run ends, its result is written to the sheet as one row, and each failure or anomaly is recorded as its own row on a separate tab linked by Test ID. The verdict criteria are described in the "Automation Layer, Scenario Runner, and Verdict Design" case study.
 
 | Test ID | Mode | Side | Duration | Result | Failure Point | Anomalies |
 |---|---|---|---|---|---|---|
