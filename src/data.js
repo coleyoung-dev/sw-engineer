@@ -887,11 +887,11 @@ const sagarvisionManagerProject = {
     "Sagarvision 개발에 필요한 기기 관리, 앱 실행, AR 미러링, 시뮬레이터 및 LLM 기반 테스트 자동화를 한곳에 모은 WPF 데스크톱 앱입니다. 테스트를 실행하는 시나리오 러너와 MCP 서버도 직접 개발했습니다.",
   detailDescription: [
     "Developing Sagarvision meant connecting AR glasses, installing APKs, starting the server and client, mirroring screens, and repeating tests every day. I combined the separate command-line tools and scripts used for each of these into one WPF app, so developers can prepare devices, launch apps, and run tests from the same screen.",
-    "Test automation has to drive an in-house AR simulator, which emulates the optical tracker, together with the C++ AR server. The simulator itself is an existing app; I built the automation layer on top of it: a control server that operates the simulator remotely, a Python network client that talks to the C++ server directly, a runner that executes whole surgical flows from YAML scenarios, and an MCP server that lets Claude call the same functions as tools.",
+    "Automating tests requires running an in-house AR simulator, which emulates an OTS (Optical Tracking System), together with the C++ AR server. The simulator itself is an existing program, and I built the automation layer that runs on top of it: a control server that operates the simulator remotely, a Python network client that talks to the C++ server, a runner that executes whole surgical flows from YAML scenarios, and an MCP server that lets Claude call the same functions as tools.",
   ],
   koDetailDescription: [
-    "Sagarvision을 개발하려면 AR 글래스 연결, APK 설치, 서버·클라이언트 실행, 화면 미러링, 반복 테스트가 매일 필요했습니다. 각각 따로 쓰던 명령줄 도구와 스크립트를 하나의 WPF 앱으로 묶어, 같은 화면에서 기기를 준비하고 앱을 실행하고 테스트를 돌릴 수 있게 만들었습니다.",
-    "테스트 자동화는 광학 트래커 동작을 흉내 내는 사내 AR 시뮬레이터와 C++ AR 서버를 함께 움직여야 합니다. 시뮬레이터 본체는 기존 앱이고, 그 위의 자동화 계층을 직접 만들었습니다. 시뮬레이터를 원격으로 조작하는 제어 서버, C++ 서버와 직접 통신하는 Python 네트워크 클라이언트, YAML 시나리오로 수술 흐름 전체를 실행하는 러너, Claude가 같은 기능을 도구로 호출하게 하는 MCP 서버입니다.",
+    "Sagarvision을 개발하려면 AR 글래스 연결, APK 설치, 서버 및 클라이언트 실행, 화면 미러링, 반복 테스트가 매일 필요했습니다. 각각 따로 쓰던 명령줄 도구와 스크립트를 하나의 WPF 앱으로 묶어, 같은 화면에서 기기를 준비하고 앱을 실행하고 테스트를 돌릴 수 있게 만들었습니다.",
+    "테스트를 자동화하려면 OTS(Optical Tracking System)를 흉내 내는 사내 AR 시뮬레이터와 C++ AR 서버를 함께 구동해야 합니다. 시뮬레이터 자체는 기존 프로그램이고, 그 위에서 동작하는 자동화 계층을 직접 만들었습니다. 시뮬레이터를 원격으로 조작하는 제어 서버, C++ 서버와 통신하는 Python 네트워크 클라이언트, YAML 시나리오로 수술 흐름 전체를 실행하는 러너, Claude가 같은 기능을 도구로 호출하게 하는 MCP 서버입니다.",
   ],
   icon: "bi-window-stack",
   image: "images_videos/sagarvision-manager/home.png",
