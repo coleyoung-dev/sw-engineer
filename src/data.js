@@ -775,7 +775,7 @@ export const experiences = [
       "의료기술혁신팀에서 인공 무릎 관절 치환 수술을 지원하는 Sagarvision 소프트웨어를 개발하고 있습니다. Unity/C# 기반 Android/Windows 애플리케이션 개발을 중심으로, Socket 통신을 활용한 실시간 데이터 처리, 트래킹 및 시각화(2D/3D) 기능을 담당하고 있습니다.",
     apps: [
       ["Sagarvision", "#featuredproject"],
-      ["SagarVision Manager", "#/projects/sagarvision-manager"],
+      ["Sagarvision Manager", "#/projects/sagarvision-manager"],
       ["QR Based Pose Tracking", "#/projects/qr-based-pose-tracking-system"],
     ],
   },
@@ -869,8 +869,8 @@ const jetsonVisionProject = {
 };
 
 const sagarvisionManagerProject = {
-  title: "SagarVision Manager",
-  koTitle: "SagarVision Manager",
+  title: "Sagarvision Manager",
+  koTitle: "Sagarvision Manager",
   slug: "sagarvision-manager",
   location: "Skyve Medical Technology Innovation Team / 2026.10 - Present",
   koLocation: "스카이브 의료기술혁신팀 / 2026.10 ~ 진행 중",
@@ -882,9 +882,9 @@ const sagarvisionManagerProject = {
   outcomesTitle: "Achievements and Results",
   koOutcomesTitle: "성과 및 결과",
   description:
-    "A WPF desktop tool that brings Sagarvision device management, app launching, AR mirroring, and simulator- and LLM-based test automation into one place. I also built the scenario runner and MCP server that run the tests.",
+    "A WPF desktop app that brings Sagarvision device management, app launching, AR mirroring, and simulator- and LLM-based test automation into one place. I also built the scenario runner and MCP server that run the tests.",
   koDescription:
-    "Sagarvision 개발에 필요한 기기 관리, 앱 실행, AR 미러링, 시뮬레이터·LLM 기반 테스트 자동화를 한곳에 모은 WPF 데스크톱 도구입니다. 테스트를 실행하는 시나리오 러너와 MCP 서버도 직접 개발했습니다.",
+    "Sagarvision 개발에 필요한 기기 관리, 앱 실행, AR 미러링, 시뮬레이터 및 LLM 기반 테스트 자동화를 한곳에 모은 WPF 데스크톱 앱입니다. 테스트를 실행하는 시나리오 러너와 MCP 서버도 직접 개발했습니다.",
   detailDescription: [
     "Developing Sagarvision meant connecting AR glasses, installing APKs, starting the server and client, mirroring screens, and repeating tests every day. I combined the separate command-line tools and scripts used for each of these into one desktop tool, so developers can prepare devices, launch apps, and run tests from the same screen.",
     "Testing is automated in two ways, and I built both engines myself: a Python runner that repeats fixed surgical flows from scenario YAML, and an MCP server that lets Claude Code run varied scenarios written in plain sentences.",
@@ -895,8 +895,8 @@ const sagarvisionManagerProject = {
   ],
   icon: "bi-window-stack",
   image: "images_videos/sagarvision-manager/home.png",
-  imageAlt: "SagarVision Manager thumbnail",
-  koImageAlt: "SagarVision Manager 썸네일",
+  imageAlt: "Sagarvision Manager thumbnail",
+  koImageAlt: "Sagarvision Manager 썸네일",
   tags: ["WPF", ".NET 8", "C#", "Python", "MVVM", "ADB", "Testing Automation", "Claude Code", "MCP"],
   statuses: [
     {
