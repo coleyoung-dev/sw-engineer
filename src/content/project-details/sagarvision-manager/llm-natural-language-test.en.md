@@ -2,17 +2,15 @@ Scenario YAML is good for repeating fixed flows, but writing new varied sequence
 
 ## MCP Server
 
-- Built 42 tools covering every surgical stage: starting and cleaning up the environment, moving between tabs, acquiring landmarks, Fine and Validation points, undo and reset, planning adjustments, gap and FA, cut validation, hiding markers, and screen capture.
+- Built 42 MCP tools, covering environment startup and cleanup, tab navigation, and detailed operations for each stage.
 - A single server process keeps the simulator and AR server connections, registration coordinates, and planning defaults, so state carries over between calls.
 - Every tool returns its result along with the key server state right after the call and a call number, so Claude can decide its next action and report per call when the run ends.
-- Acquisition timing, pressing the pedal and confirming the count for each point, is handled inside the tools, and domain terms such as tab names and direction definitions are passed through the MCP server's instructions.
-- Found that the server froze on Windows when another thread or a child process touched the MCP stdin pipe, and prevented it by duplicating a handle for MCP at startup and emptying the process's standard input.
 
 ## Run Setup
 
 ![LLM natural-language test screen](images_videos/sagarvision-manager/llm-test.png)
 
-The WPF app runs the Claude Code CLI headlessly (`claude -p`) and automatically attaches the MCP configuration and run rules (start, stop on failure, cleanup, result verdict).
+The WPF app runs the Claude Code CLI and automatically attaches the MCP configuration and run rules (start, stop on failure, cleanup, result verdict).
 
 ## Automatic Scenario Generation
 
@@ -40,7 +38,3 @@ In one run, Claude misspelled a state field name and the query failed, so the te
 | llm_20261125_153908 | Imageless | 5:27 | Pass | Setup ✓ → Landmark ✓ → Planning ✓ → Gap ✓ → Resection ✓ | PASS | 65/65 |
 | llm_20261125_152458 | Imageless | 4:56 | Fail | Setup ✓ → Landmark ✓ → Planning ✗ | FAIL | 54/55 |
 | llm_20261125_180550 | Image | 2:29 | Needs review | Setup ✓ → Landmark ✓ | FAIL | 15/15 |
-
-On November 25, 2026, the test ran 38 times. The six early failures came from the test instructions and tool calls, not the app; after fixing them, the next 30 runs had no failures (26 passes, 4 marked for review).
-
-The table is an example based on real records, with data file paths and long text columns removed.
