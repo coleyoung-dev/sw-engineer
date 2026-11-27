@@ -897,7 +897,7 @@ const sagarvisionManagerProject = {
   image: "images_videos/sagarvision-manager/home.png",
   imageAlt: "Sagarvision Manager thumbnail",
   koImageAlt: "Sagarvision Manager 썸네일",
-  tags: ["WPF", ".NET 8", "C#", "Python", "MVVM", "ADB", "Testing Automation", "Claude Code", "MCP"],
+  tags: ["WPF", ".NET 10", "C#", "Python", "MVVM", "ADB", "Testing Automation", "Claude Code", "MCP"],
   statuses: [
     {
       type: "In Progress",
